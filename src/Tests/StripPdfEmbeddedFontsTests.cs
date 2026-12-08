@@ -27,6 +27,6 @@ public class StripPdfEmbeddedFontsTests
     // Samples.VerifyPdf stores for the same file: stripping changes the stored pdf and nothing else.
     [Test]
     public Task PagesAreRenderedWithTheirFonts() =>
-        Verify(new MemoryStream(File.ReadAllBytes(ProjectFiles.sample_pdf)), "pdf")
+        Verify(new MemoryStream(ProjectFiles.sample_pdf.ReadAllBytes()), "pdf")
             .StripPdfEmbeddedFonts();
 }

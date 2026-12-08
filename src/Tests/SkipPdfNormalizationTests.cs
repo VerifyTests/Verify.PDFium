@@ -15,10 +15,10 @@ public class SkipPdfNormalizationTests
 
     [Test]
     public Task SkippedSnapshotHoldsTheProducerBytes() =>
-        Verify(new MemoryStream(File.ReadAllBytes(ProjectFiles.sample_pdf)), "pdf")
+        Verify(new MemoryStream(ProjectFiles.sample_pdf.ReadAllBytes()), "pdf")
             .SkipPdfNormalization();
 
     [Test]
     public Task NormalizedSnapshotHoldsTheNeutralizedBytes() =>
-        Verify(new MemoryStream(File.ReadAllBytes(ProjectFiles.sample_pdf)), "pdf");
+        Verify(new MemoryStream(ProjectFiles.sample_pdf.ReadAllBytes()), "pdf");
 }

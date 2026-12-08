@@ -13,7 +13,7 @@ public class Samples
     [Test]
     public Task VerifyPdfStream()
     {
-        var stream = new MemoryStream(File.ReadAllBytes("sample.pdf"));
+        var stream = new MemoryStream(ProjectFiles.sample_pdf.ReadAllBytes());
         return Verify(stream, "pdf");
     }
 
